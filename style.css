@@ -907,3 +907,57 @@ ul { list-style: none; }
 .hero-text{
     width:100%;
 }
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+  .hero-content{
+      display:flex;
+      flex-direction:column;
+      text-align:center;
+      gap:25px;
+  }
+
+  .hero-text{
+      order:1;
+      width:100%;
+  }
+
+  .owner-photo-left{
+      order:2;
+      width:240px;
+      margin:0 auto;
+  }
+
+  .owner-photo-left img{
+      width:100%;
+      border-radius:18px;
+  }
+
+  .hero h1{
+      font-size:2.3rem;
+      line-height:1.2;
+  }
+
+  .hero-desc{
+      font-size:1rem;
+  }
+
+  .hero-cta-row{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+      align-items:center;
+  }
+
+  .hero-stats{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:15px;
+  }
+
+  .hero-illustration{
+      display:none;
+  }
+}
