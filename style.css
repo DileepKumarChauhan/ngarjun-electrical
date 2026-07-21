@@ -7,16 +7,21 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --amber:      #F5A800;
-  --amber-dark: #D48900;
-  --amber-light:#FFF3CC;
-  --navy:       #1A1A2E;
-  --navy-light: #0b0b26;
-  --white:      #ece7e7;
-  --off-white:  #F8F8F2;
-  --gray:       #6B7280;
-  --light-gray: #E5E7EB;
-  --success:    #16a34a;
+  --amber:       #FFB703;
+  --amber-dark:  #FB8500;
+  --amber-light: #FFF3BF;
+
+  --navy:        #0F172A;
+  --navy-light:  #020617;
+
+  --white:       #FFFFFF;
+  --off-white:   #F8FAFC;
+
+  --gray:        #6B7280;
+  --light-gray:  #E5E7EB;
+
+  --success:     #22C55E;
+}
 
   --font-display: 'Baloo 2', cursive;
   --font-body:    'Noto Sans', sans-serif;
@@ -36,12 +41,8 @@ html { scroll-behavior: smooth; }
 
 body {
     font-family: var(--font-body);
-    color: var(--navy);
-    background: linear-gradient(
-        135deg,
-        #f5f7fa 0%,
-        #e4ecf7 100%
-    );
+    color: #111827;
+    background: #F8FAFC;
     line-height: 1.65;
     overflow-x: hidden;
 }
@@ -57,12 +58,19 @@ ul { list-style: none; }
 }
 
 /* ---- HEADER ---- */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: var(--navy);
-  box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+.site-header{
+
+    position:sticky;
+    top:0;
+
+    background:rgba(15,23,42,.95);
+
+    backdrop-filter:blur(12px);
+
+    box-shadow:
+        0 6px 20px rgba(0,0,0,.12);
+
+    z-index:1000;
 }
 
 .header-inner {
@@ -251,13 +259,13 @@ ul { list-style: none; }
 .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .btn:active { transform: translateY(0); }
 
-.btn-primary {
-  background: var(--amber);
-  color: var(--navy);
-  border-color: var(--amber);
+.btn-primary{
+    background:#FFB703;
 }
 
-.btn-primary:hover { background: var(--amber-dark); border-color: var(--amber-dark); }
+.btn-primary:hover{
+    background:#FB8500;
+}
 
 .btn-outline {
     display: inline-flex;
@@ -395,7 +403,9 @@ ul { list-style: none; }
 }
 
 /* ---- SERVICES ---- */
-.services { background: var(--blue); }
+.services{
+    background:#F8FAFC;
+}
 
 .cards-grid {
   display: grid;
@@ -403,33 +413,89 @@ ul { list-style: none; }
   gap: 24px;
 }
 
-.card {
-  background: var(--white);
-  border-radius: var(--radius-md);
-  padding: 32px 28px;
-  box-shadow: var(--shadow-sm);
-  border: 1.5px solid var(--light-gray);
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+.card{
+    background:#fff;
+    border-radius:20px;
+    padding:35px 28px;
+
+    border:1px solid #E5E7EB;
+
+    box-shadow:
+        0 8px 24px rgba(15,23,42,.08);
+
+    transition:.35s;
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--amber);
+.card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:#FFB703;
+
+    box-shadow:
+        0 25px 50px rgba(15,23,42,.15);
 }
 
-.card-icon {
-  width: 60px;
-  height: 60px;
-  margin-bottom: 18px;
+.card-icon{
+    width:80px;
+    height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:linear-gradient(135deg,#FFD166,#FFB703);
+
+    position:relative;
+
+    box-shadow:
+        0 0 20px rgba(255,183,3,.35);
+
+    transition:.35s;
+
+    animation:glowPulse 2.5s ease-in-out infinite;
 }
 
-.card h3 {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-  color: var(--navy);
+.card:hover .card-icon{
+    transform:scale(1.08);
+}
+.card-icon svg{
+    width:40px;
+    height:40px;
+}
+
+.card:hover .card-icon{
+    transform:translateY(-8px) scale(1.1);
+    box-shadow:
+        0 18px 40px rgba(245,168,0,.5),
+        inset 0 2px 8px rgba(255,255,255,.5);
+}
+.fan-icon svg{
+    animation:fanSpin 8s linear infinite;
+}
+
+@keyframes fanSpin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+.card h3{
+     font-size:1.9rem;
+    font-weight:800;
+    margin-top:12px;
+    margin-bottom:8px;
+    color:#0F172A;
+}
+
+.card h4{
+    font-size:1.5rem;
+     color:#64748B;
+    margin-bottom:25px;
+    letter-spacing:1px;
 }
 
 .card > p {
@@ -438,17 +504,27 @@ ul { list-style: none; }
   margin-bottom: 16px;
 }
 
-.service-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.service-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:20px;
 }
 
-.service-list li {
-  font-size: 0.85rem;
-  color: var(--navy);
-  padding-left: 20px;
-  position: relative;
+.service-list li{
+    font-size:1rem;
+    line-height:1.7;
+    color:#334155;
+    font-weight:500;
+    padding-left:28px;
+    position:relative;
+}
+
+.service-list li::before{
+    content:"⚡";
+    left:0;
+    position:absolute;
+    color:#FB8500;
 }
 
 .service-list li::before {
@@ -539,7 +615,7 @@ ul { list-style: none; }
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 800;
-  color: var(--amber-);
+  color: var(--amber);
   line-height: 1;
   flex-shrink: 0;
   min-width: 42px;
@@ -724,10 +800,10 @@ ul { list-style: none; }
 }
 
 /* ---- FOOTER ---- */
-.site-footer {
-  background: var(--navy);
-  border-top: 1px solid rgba(245,168,0,0.15);
-  padding: 32px 0;
+.site-footer{
+    background:#020617;
+    border-top:2px solid #FFB703;
+    padding:50px 0 30px;
 }
 
 .footer-inner {
@@ -744,41 +820,39 @@ ul { list-style: none; }
   gap: 12px;
 }
 
-.footer-brand strong {
-  display: block;
-  color: var(--white);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.95rem;
+.footer-brand strong{
+    color:#FFFFFF;
+    font-size:1.1rem;
+    font-weight:800;
 }
 
-.footer-brand p {
-  color: rgba(255,255,255,0.45);
-  font-size: 0.78rem;
+.footer-brand p{
+    color:#94A3B8;
+    font-size:.9rem;
 }
-
 .footer-links {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
 }
 
-.footer-links a {
-  color: rgba(255,255,255,0.55);
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: color var(--transition);
+.footer-links a{
+    color:#CBD5E1;
+    font-size:.9rem;
+    font-weight:600;
+    transition:.3s;
 }
 
-.footer-links a:hover { color: var(--amber); }
+.footer-links a:hover{
+    color:#FFB703;
+}
 
-.footer-copy {
-  color: rgba(255,255,255,0.3);
-  font-size: 0.78rem;
-  width: 100%;
-  text-align: center;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255,255,255,0.06);
+.footer-copy{
+    color:#94A3B8;
+    font-size:.85rem;
+    text-align:center;
+    padding-top:25px;
+    border-top:1px solid rgba(255,255,255,.08);
 }
 
 /* ---- BACK TO TOP ---- */
@@ -895,13 +969,20 @@ ul { list-style: none; }
 }
 
 .owner-photo-left{
-    position:static;
+    width:340px;
 }
 
 .owner-photo-left img{
     width:100%;
-    border-radius:20px;
-    box-shadow:0 20px 40px rgba(0,0,0,.35);
+    border-radius:24px;
+    border:6px solid #FFFFFF;
+    box-shadow:
+        0 20px 50px rgba(15,23,42,.20);
+    transition:.4s ease;
+}
+
+.owner-photo-left img:hover{
+    transform:scale(1.03);
 }
 
 .hero-text{
@@ -960,4 +1041,148 @@ ul { list-style: none; }
   .hero-illustration{
       display:none;
   }
+}
+
+/* ========= SERVICE ICON ANIMATIONS ========= */
+
+/* Fan */
+.fan-icon svg{
+    animation: fanSpin 4s linear infinite;
+}
+
+@keyframes fanSpin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+/* Iron */
+.iron-icon svg{
+    animation: ironHeat 2s ease-in-out infinite alternate;
+    transform-origin:center;
+}
+
+@keyframes ironHeat{
+    from{
+        filter:drop-shadow(0 0 0px orange);
+        transform:translateY(0);
+    }
+    to{
+        filter:drop-shadow(0 0 10px orange);
+        transform:translateY(-2px);
+    }
+}
+
+/* Wiring */
+.wiring-icon svg{
+    animation: wiringGlow 1.2s infinite alternate;
+}
+
+@keyframes wiringGlow{
+    from{
+        filter:drop-shadow(0 0 0px gold);
+    }
+    to{
+        filter:drop-shadow(0 0 12px gold);
+    }
+}
+
+/* Electrical Shop */
+.parts-icon svg{
+    animation: bulbBlink 1.5s infinite;
+}
+
+@keyframes bulbBlink{
+    0%,100%{
+        filter:brightness(1);
+    }
+    50%{
+        filter:brightness(1.8);
+    }
+}
+
+/* Motor */
+.pump-icon svg{
+    animation: motorMove 3s linear infinite;
+}
+
+@keyframes motorMove{
+    0%{transform:rotate(0deg);}
+    50%{transform:rotate(8deg);}
+    100%{transform:rotate(0deg);}
+}
+
+/* Home */
+.home-icon svg{
+    animation: homeFloat 3s ease-in-out infinite;
+}
+
+@keyframes homeFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-6px);
+    }
+}
+
+/* -------- IRON STEAM -------- */
+
+.iron-icon svg{
+    overflow:visible;
+}
+
+.steam{
+    opacity:0;
+    animation:steamRise 2s infinite;
+}
+
+.steam2{
+    animation-delay:.4s;
+}
+
+.steam3{
+    animation-delay:.8s;
+}
+
+@keyframes steamRise{
+
+0%{
+opacity:0;
+transform:translateY(6px);
+}
+
+30%{
+opacity:1;
+}
+
+100%{
+opacity:0;
+transform:translateY(-10px);
+}
+
+}
+
+.card{
+
+    opacity:0;
+
+    animation:fadeUp .8s forwards;
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
 }
