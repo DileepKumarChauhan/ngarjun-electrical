@@ -74,38 +74,39 @@ function updateActiveNav() {
 window.addEventListener('scroll', updateActiveNav, { passive: true });
 
 // ---- CONTACT FORM SUBMIT ----
-function handleFormSubmit() {
-  const name    = document.getElementById('name').value.trim();
-  const phone   = document.getElementById('phone').value.trim();
+function sendWhatsApp() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
   const service = document.getElementById('service').value;
   const message = document.getElementById('message').value.trim();
 
-  // Simple validation
-  if (!name || !phone || !service) {
-    showFormError('Please fill in your name, phone, and select a service.');
+  if (!name || !phone || !service || !message) {
+    showFormError("कृपया सबै विवरण भर्नुहोस्।");
     return;
   }
 
-  const btn = document.getElementById('send-btn');
-  btn.disabled  = true;
-  btn.textContent = '⏳ Sending...';
+  const whatsappNumber = "9779817257984";
 
-  // Simulate network delay (replace with real backend/email service)
-  setTimeout(() => {
-    btn.style.display = 'none';
-    const success = document.getElementById('form-success');
-    success.style.display = 'block';
+  const text = `🔧 नयाँ सेवा अनुरोध
 
-    // Clear form
-    document.getElementById('name').value    = '';
-    document.getElementById('phone').value   = '';
-    document.getElementById('service').value = '';
-    document.getElementById('message').value = '';
+👤 नाम: ${name}
+📞 फोन: ${phone}
+🛠️ सेवा: ${service}
+📝 समस्या:
+${message}`;
 
-    // Log to console (owner can connect to WhatsApp API / EmailJS etc.)
-    console.log('New enquiry:', { name, phone, service, message });
-  }, 1200);
+  window.open(
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`,
+    "_blank"
+  );
+
+  document.getElementById('name').value = "";
+  document.getElementById('phone').value = "";
+  document.getElementById('service').value = "";
+  document.getElementById('message').value = "";
 }
+
+  
 
 function showFormError(msg) {
   let err = document.getElementById('form-error');
